@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Arcenio</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="avatar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+
+    <div class="header-perfil">
+        <img src="Arcenio.png" alt="Foto de Arcenio" class="avatar-circulo">
+        <div class="header-info">
+            <h2 class="header-nombre">Arcenio Marmol</h2>
+            <p class="header-titulo">Estudiante de Ingeniería de Software - Purísima, Colombia</p>
+            <p class="header-badges">
+                <span class="badge badge-ciudad">arceniomarmolblanco6@gmail.com</span>
+                <span class="badge badge-disponible">3013359390</span>
+            </p>
+        </div>
+    </div>
+
+
+
+<div class="layout-dos-columnas">
+
+
+<div class="columna-foto">
+    <canvas id="constelacion"></canvas>
+</div>
+
+    <div class="columna-info">
+
+
+        <div class="header-personal">
+            <h2>Perfil Personal</h2>
+            <hr>
+            <p class="header-subtitulo">Soy estudiante de Ingeniería de 
+                Software con interés en el desarrollo de aplicaciones, 
+                programación y tecnología. Me considero una persona 
+                responsable, disciplinada y con muchas ganas de aprender 
+                nuevas herramientas tecnológicas. Actualmente 
+                en cuarto semestre, construyendo mis bases en desarrollo web, 
+                estructuras de datos y bases de datos.</p>
+        </div>
+
+
+        <div class="header-academica">
+            <h2>Formación Académica</h2>
+            <hr>
+            <p class="header-badges">
+                <span class="badge badge-bachillerato">Institución Educativa Pedro Castellanos<br><small>Bachiller 2023</small></span>
+                <span class="badge badge-universidad">Universidad de Cartagena<br><small>Estudiante activo - 2026</small></span>
+            </p>
+        </div>
+
+    </div>
+</div>
+
+
+<div class="layout-hab-contacto">
+
+    <div class="columna-izquierda">
+
+        <div class="row-tec-hab">
+            <div class="header-tecnologias">
+                <h2>Tecnologías</h2>
+                <hr>
+                <div class="tec-list">
+                    <div class="header-html">
+                        <i class="fab fa-html5"></i>
+                        <span>HTML</span>
+                    </div>
+                    <div class="header-css">
+                        <i class="fab fa-css3-alt"></i>
+                        <span>CSS</span>
+                    </div>
+                    <div class="header-pseint">
+                        <i class="fas fa-file-code"></i>
+                        <span>PSeInt</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-habilidades">
+                <h2>Habilidades</h2>
+                <hr>
+                <ul>
+                <li><i class="fas fa-laptop-code"></i> <span class="capsula">Programación básica</span></li>
+                <li><i class="fas fa-puzzle-piece"></i> <span class="capsula">Lógica de algoritmos</span></li>
+                <li><i class="fas fa-file-code"></i> <span class="capsula">Uso de PSeInt</span></li>
+                <li><i class="fas fa-globe"></i> <span class="capsula">Manejo básico de HTML</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="row-pas-contacto">
+            <div class="header-contacto">
+                <h2>Contacto</h2>
+                <hr>
+                <p>Puedes encontrarme en:</p>
+                <div class="contact-links">
+                    <a href="https://www.facebook.com/arceniomanuel.marmolblanco.50/" target="_blank" class="icono-red icono-fb">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.instagram.com/arcenio_27/" target="_blank" class="icono-red icono-ig">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/573013359390" target="_blank" class="icono-red icono-wh">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/arcenio-marmol-blanco-372885210/" target="_blank" class="icono-red icono-li">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="header-pasatiempos">
+                <h2>Pasatiempos</h2>
+                <hr>
+                <ol>
+                    <li><i class="fas fa-dumbbell"></i> <span class="capsula">Entrenar en el gimnasio</span></li>
+                    <li><i class="fas fa-music"></i> <span class="capsula">Escuchar música</span></li>
+                    <li><i class="fas fa-tv"></i> <span class="capsula">Ver anime y películas</span></li>
+                    <li><i class="fas fa-code"></i> <span class="capsula">Aprender programación</span></li>
+                </ol>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+</div>
+<script>
+    const canvas = document.getElementById('constelacion');
+    const ctx = canvas.getContext('2d');
+
+    function init() {
+        canvas.width = canvas.clientWidth;
+        canvas.height = canvas.clientHeight;
+    }
+
+    init();
+
+    // Asegurar que se inicialice después de que el layout se renderice
+    setTimeout(init, 100);
+
+    // Asegurar que se inicialice después de que el layout se renderice
+    setTimeout(init, 100);
+
+    const particulas = [];
+    const cantidad = 50;
+    const distanciaMax = 100;
+
+    for (let i = 0; i < cantidad; i++) {
+        particulas.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            vx: (Math.random() - 0.5) * 1.2,
+            vy: (Math.random() - 0.5) * 1.2,
+            radio: Math.random() * 2 + 1
+        });
+    }
+
+    function animar() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        particulas.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > canvas.width)  p.vx *= -1;
+            if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radio, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(90, 171, 247, 0.85)';
+            ctx.fill();
+        });
+
+        for (let i = 0; i < particulas.length; i++) {
+            for (let j = i + 1; j < particulas.length; j++) {
+                const dx = particulas[i].x - particulas[j].x;
+                const dy = particulas[i].y - particulas[j].y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+
+                if (dist < distanciaMax) {
+                    const opacidad = 1 - dist / distanciaMax;
+                    ctx.beginPath();
+                    ctx.moveTo(particulas[i].x, particulas[i].y);
+                    ctx.lineTo(particulas[j].x, particulas[j].y);
+                    ctx.strokeStyle = `rgba(90, 171, 247, ${opacidad * 0.5})`;
+                    ctx.lineWidth = 0.8;
+                    ctx.stroke();
+                }
+            }
+        }
+
+        requestAnimationFrame(animar);
+    }
+
+    animar();
+
+    window.addEventListener('resize', () => {
+        init();
+    });
+</script>
+</body>
+</html>
